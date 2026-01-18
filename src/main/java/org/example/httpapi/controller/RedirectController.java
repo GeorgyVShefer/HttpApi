@@ -12,14 +12,14 @@ import java.net.URI;
 @Controller
 public class RedirectController {
 
-    private final ShortUrlService service;
+     private final ShortUrlService service;
 
-    public RedirectController(ShortUrlService service) {
+     public RedirectController(ShortUrlService service) {
         this.service = service;
     }
 
-    @GetMapping("/{code}")
-    public ResponseEntity<Void> redirect(@PathVariable String code) {
+     @GetMapping("/{code}")
+     public ResponseEntity<Void> redirect(@PathVariable String code) {
         String url = service.getOriginalUrl(code);
         return ResponseEntity
                 .status(HttpStatus.FOUND)
